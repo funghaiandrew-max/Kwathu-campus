@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hostel Details - Kwathu Campus</title>
+<style>
+:root {
+  --primary: #1e3a8a; --accent: #0d9488;
+  --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:100px}
+body.loading *{visibility:hidden}
+
+.top-bar{position:sticky;top:0;background:rgba(248,250,252,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;z-index:100;display:flex;align-items:center;gap:16px}
+.back-btn{background:var(--card);border:1px solid var(--border);width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.back-btn:hover{border-color:var(--accent)}
+.back-btn svg{width:20px;height:20px;color:var(--primary)}
+.page-title{font-size:18px;font-weight:700;flex:1;color:var(--primary)}
+.gallery{position:relative;width:100%;height:280px;background:#000;overflow:hidden}
+.gallery-img{width:100%;height:100%;object-fit:cover}
+.img-count{position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid var(--border);color:#fff}
+.verified-badge{position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.verified-badge svg{width:14px;height:14px}
+.container{padding:24px 20px;max-width:500px;margin:0 auto}
+.hostel-name{font-size:26px;font-weight:800;margin-bottom:8px}
+.location-row{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:20px}
+.location-row svg{width:16px;height:16px;opacity:.6}
+.price-box{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px}
+.price-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.price-value{font-size:32px;font-weight:800;color:var(--accent)}
+.price-value span{font-size:16px;color:var(--muted);font-weight:500}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat-icon{width:20px;height:20px;margin:0 auto 6px;color:var(--muted)}
+.stat-value{font-size:16px;font-weight:700;margin-bottom:2px}
+.stat-label{font-size:11px;color:var(--muted)}
+.section{margin-bottom:28px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--primary)}
+.section-title svg{width:18px;height:18px;opacity:.7}
+.description{font-size:15px;line-height:1.6;color:var(--muted)}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.feature-item svg{width:18px;height:18px;color:var(--accent)}
+.rules-list{display:flex;flex-direction:column;gap:12px}
+.rule-item{display:flex;gap:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rule-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--accent)}
+.landlord-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px}
+.landlord-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0}
+.landlord-info{flex:1}
+.landlord-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.landlord-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.landlord-meta svg{width:12px;height:12px;color:var(--accent)}
+.contact-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(248,250,252,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:16px 20px;z-index:100}
+.contact-buttons{max-width:500px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{padding:16px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;border:0}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 8px 30px rgba(13,148,136,.3);transform:translateY(-2px)}
+.btn-secondary{background:var(--card);color:var(--text);border:2px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent)}
+.loading{text-align:center;padding:60px 20px;color:var(--muted)}
+.skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:loading 1.5s infinite;border-radius:12px}
+@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body class="loading">
+
+<div class="top-bar">
+  <div class="back-btn" onclick="history.back()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </div>
+  <div class="page-title">Hostel Details</div>
+</div>
+
+<div id="loadingState" class="loading">
+  <div class="skeleton" style="height:280px;margin-bottom:20px;"></div>
+  <div class="skeleton" style="height:40px;width:60%;margin:0 auto 12px;"></div>
+  <div class="skeleton" style="height:20px;width:40%;margin:0 auto;"></div>
+</div>
+
+<div id="content" style="display:none;">
+  <div class="gallery">
+    <img id="mainImage" class="gallery-img" src="" alt="Hostel">
+    <div id="verifiedBadge" class="verified-badge" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41z"/></svg>
+      VERIFIED
+    </div>
+    <div class="img-count" id="imgCount">1 / 1</div>
+  </div>
+
+  <div class="container">
+    <h1 class="hostel-name" id="hostelName">Loading...</h1>
+    <div class="location-row">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span id="hostelLocation">Loading...</span>
+    </div>
+
+    <div class="price-box">
+      <div class="price-label">Monthly Rent</div>
+      <div class="price-value" id="hostelPrice">MK 0 <span>/month</span></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+        <div class="stat-value" id="distance">0.5km</div>
+        <div class="stat-label">Distance</div>
+      </div>
+      <div class="stat-card">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 10V7c0-1.1-.9-2-2-2H6c-1.1 0-2.9-2 2v3c0 1.1.9 2 2 2v5h12v-5c1.1 0 2-.9 2-2z"/></svg>
+        <div class="stat-value" id="roomType">Single</div>
+        <div class="stat-label">Room Type</div>
+      </div>
+      <div class="stat-card">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <div class="stat-value" id="rating">4.5</div>
+        <div class="stat-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6z"/></svg>Description</div>
+      <div class="description" id="description">Loading...</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Amenities & Features</div>
+      <div class="features-grid" id="featuresList"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>House Rules</div>
+      <div class="rules-list" id="rulesList"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Landlord</div>
+      <div class="landlord-card">
+        <div class="landlord-avatar" id="landlordAvatar">L</div>
+        <div class="landlord-info">
+          <div class="landlord-name" id="landlordName">Loading...</div>
+          <div class="landlord-meta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41z"/></svg>
+            Verified Landlord
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-bar">
+  <div class="contact-buttons">
+    <button class="btn btn-secondary" id="callBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1.45 1 1V20c0.55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1.45 1 1.03 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call
+    </button>
+    <button class="btn btn-primary" id="waBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.83 11.83 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12.01-3.2-1.23-6.21-3.48-8.52z"/></svg>
+      WhatsApp
+    </button>
+  </div>
+</div>
+
+<script type="module">
+import { Client, Databases, Query } from 'https://cdn.jsdelivr.net/npm/appwrite@14.0.1/+esm'
+
+const ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
+const PROJECT_ID = 'kwathucampus';
+const DATABASE_ID = 'Kwathuhostel';
+const HOSTELS_COLLECTION = 'hostels';
+const LANDLORDS_COLLECTION = 'landlords';
+
+const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+const databases = new Databases(client);
+
+const hostelId = new URLSearchParams(location.search).get('id');
+let hostelData = null, landlordData = null;
+
+(async ()=>{
+  if(!hostelId){alert('No hostel ID');history.back();return;}
+  try{
+    // 1. Get Hostel
+    const hRes = await databases.getDocument(DATABASE_ID, HOSTELS_COLLECTION, hostelId);
+    hostelData = hRes;
+
+    // 2. FIX: Get Landlord via query, not getDocument. Because we only have landlord_id, not $id
+    const lRes = await databases.listDocuments(DATABASE_ID, LANDLORDS_COLLECTION, [Query.equal('$id', hostelData.landlord_id), Query.limit(1)]);
+    if(lRes.documents.length === 0) throw new Error('Landlord not found');
+    landlordData = lRes.documents[0];
+
+    render();
+    document.body.classList.remove('loading');
+  }catch(err){
+    console.error(err);
+    alert('Hostel not found: '+err.message);
+    history.back();
+  }
+})();
+
+function render(){
+  const h = hostelData, l = landlordData;
+  document.getElementById('loadingState').style.display='none';
+  document.getElementById('content').style.display='block';
+
+  document.getElementById('hostelName').textContent = h.name || 'Unnamed Hostel';
+  document.getElementById('hostelLocation').textContent = `${h.location || 'Near campus'} • ${h.university || ''}`;
+  document.getElementById('hostelPrice').innerHTML = `MK ${Number(h.price||0).toLocaleString()} <span>/month</span>`;
+  document.getElementById('distance').textContent = `${h.distance_km || 0.5}km`;
+  document.getElementById('roomType').textContent = h.room_type || 'Mixed';
+  document.getElementById('rating').textContent = h.rating || '4.5';
+  document.getElementById('description').textContent = h.description || 'No description provided.';
+
+  const mainImg = document.getElementById('mainImage');
+  mainImg.src = h.images?.[0] || 'https://placehold.co/400x280/e2e8f0/64748b?text=No+Image';
+  document.getElementById('imgCount').textContent = `1 / ${h.images?.length || 1}`;
+  if(h.verified) document.getElementById('verifiedBadge').style.display='flex';
+
+  const features = h.features?.length? h.features : ['WiFi','Water','Security','Kitchen'];
+  document.getElementById('featuresList').innerHTML = features.map(f=>`
+    <div class="feature-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>${escapeHtml(f)}</div>
+  `).join('');
+
+  const rules = h.rules?.length? h.rules : ['No loud music after 10 PM','Visitors till 8 PM','Keep common areas clean'];
+  document.getElementById('rulesList').innerHTML = rules.map(r=>`
+    <div class="rule-item"><svg class="rule-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>${escapeHtml(r)}</div>
+  `).join('');
+
+  document.getElementById('landlordName').textContent = l.name || 'Landlord';
+  document.getElementById('landlordAvatar').textContent = (l.name||'L')[0].toUpperCase();
+
+  // Contact buttons
+  const rawPhone = l.phone || '';
+  document.getElementById('callBtn').onclick = ()=> rawPhone? location.href=`tel:${rawPhone}` : alert('Phone not available');
+  document.getElementById('waBtn').onclick = ()=>{
+    if(!rawPhone){alert('WhatsApp not available');return;}
+    // FIX: Format to 265XXXXXXXXX for WhatsApp
+    const digits = rawPhone.replace(/\D/g,'');
+    const waPhone = digits.startsWith('0')? '265'+digits.slice(1) : digits.startsWith('265')? digits : '265'+digits;
+    const msg = `Hi ${l.name||''}, I'm interested in ${h.name} on Kwathu Campus for MK${h.price}/month`;
+    open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+}
+function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+</script>
+</body>
+</html>

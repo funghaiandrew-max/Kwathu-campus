@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>404 - Page Not Found | Kwathu Campus</title>
+<style>
+:root{--primary:#1e3a8a;--accent:#0d9488;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.container{max-width:480px;width:100%}
+.logo{height:60px;width:auto;margin-bottom:24px;opacity:.9}
+.code{font-size:clamp(80px,20vw,140px);font-weight:800;color:var(--accent);line-height:1;margin-bottom:8px}
+.title{font-size:24px;font-weight:700;color:var(--primary);margin-bottom:12px}
+.desc{font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 24px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--primary);color:#fff;border:0}
+.btn-primary:hover{background:#1e40af;transform:translateY(-2px)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent)}
+.illustration{font-size:60px;margin-bottom:16px}
+.footer{position:fixed;bottom:0;left:0;right:0;padding:16px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="container">
+  <img src="Kwathu-campus-logo.png" alt="Kwathu" class="logo" onerror="this.style.display='none'">
+  <div class="illustration">🏠💨</div>
+  <div class="code">404</div>
+  <h1 class="title">Oops! This hostel moved out</h1>
+  <p class="desc">
+    The page you’re looking for doesn’t exist or was deleted. 
+    Maybe the landlord rented it already 😅
+  </p>
+  <div class="btns">
+    <a href="browse.html" class="btn btn-primary">Find Hostels</a>
+    <a href="index.html" class="btn btn-secondary">Go Home</a>
+  </div>
+</div>
+
+<footer class="footer">© 2026 Kwathu Campus. All rights reserved.</footer>
+
+<script>
+  // Auto redirect after 7 seconds so users don't get stuck
+  setTimeout(() => {
+    const savedUni = localStorage.getItem('kwathu_uni');
+    location.replace(savedUni ? 'browse.html' : 'index.html');
+  }, 7000);
+</script>
+</body>
+</html>
